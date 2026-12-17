@@ -20,13 +20,22 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+# Only reviewed, metadata-free exports qualify. Never exempt the directory.
+ARTWORK = {
+    "assets/promo/example.webp": "74d41784d775ecad591cc79e95a29ed0ba403fa10b738f7bece399a32182ffa7",
+    "assets/promo/banner.webp": "2fec2f02251180d99ee7d90ef503c17eef8630d9918eed96243c2c56c8fcc4db",
+}
+
+
 def unsafe(path, data):
+    if path in ARTWORK:
+        return hashlib.sha256(data).hexdigest() != ARTWORK[path]
     name = PurePosixPath(path.lower())
     if name.suffix == ".json" and re.search(rb'"basics"\s*:', data):
         return True
     if RISK.search(path.encode()) or PRIVATE.intersection(name.parts) or name.name.startswith(".env."):
         return True
-    if name.suffix in {".vcf", ".pdf", ".zip", ".csv", ".log", ".key", ".pem", ".docx"}:
+    if name.suffix in {".webp", ".png", ".jpg", ".jpeg", ".gif", ".vcf", ".pdf", ".zip", ".csv", ".log", ".key", ".pem", ".docx"}:
         return True
     try:
         data.decode("utf-8")

@@ -1,5 +1,7 @@
 # linkedin2md
 
+![Diana on the linkedin2md cover — JSON Resume to Markdown](assets/promo/banner.webp)
+
 Turn local [JSON Resume](https://jsonresume.org/) files into a linked collection of Markdown profiles. Open the folder in Obsidian, browse it on disk or generate PDFs for offline reading.
 
 **[Explore the example vault](examples/output/profiles.md)** · [Русский](README.ru.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
@@ -15,6 +17,17 @@ bash install.sh
 ```
 
 Open `workspace/output/profiles.md`. You should see three profiles, including a Cyrillic example. Follow a summary link and add a note to `notes.md`. Repeating the import preserves that file.
+
+### One profile, three formats
+
+Compare Alex Example’s fictional [JSON résumé](examples/input/Alex_Example.resume.json) with the [Markdown profile](examples/output/resume/Alex_Example/Alex_Example.md). With the optional PDF renderer installed, add `--pdf` to produce a printable copy.
+
+<details>
+<summary>Preview the work and skills sections of the generated PDF</summary>
+
+![Excerpt from the fictional Alex Example PDF](assets/promo/example.webp)
+
+</details>
 
 ## Import your own records
 
@@ -75,7 +88,7 @@ Run `python3 -B -m unittest discover -s tests -v`. The [test guide](CONTRIBUTING
 
 Process only lawfully obtained documents. Respect the rights of the people represented, contractual obligations and platform terms. Permission from a profile owner does not waive a platform’s rules. This independent project has no affiliation with LinkedIn.
 
-The [MIT License](LICENSE) covers original software and fictional fixtures. Read [profile and media rights](RIGHTS.md) for historical examples.
+The [MIT License](LICENSE) covers original software and fictional fixtures. Diana appears on the cover with permission. The [banner has separate terms](assets/promo/RIGHTS.md). See [profile and media rights](RIGHTS.md).
 
 [Support the project](https://www.buymeacoffee.com/osintech)
 

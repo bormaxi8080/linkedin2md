@@ -2,7 +2,9 @@
 
 ## Published examples
 
-All current examples are fictional. One individual personally authorized the use of their profile in an earlier demonstration. The maintainer has removed that example from the published branch and tags. This historical consent grants no permission to use anyone's personal information elsewhere.
+All example profiles are fictional. The [promotional artwork](assets/promo/RIGHTS.md) has separate permissions and is excluded from the MIT license.
+
+One individual personally authorized the use of their profile in an earlier demonstration. The maintainer has removed that example from the published branch and tags. This historical consent grants no permission to use anyone's personal information elsewhere.
 
 ## Code and materials
 
