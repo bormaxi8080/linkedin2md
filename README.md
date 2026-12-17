@@ -15,7 +15,7 @@ bash update.sh "$PWD/workspace/input" "$PWD/workspace/output" "$PWD/workspace/ba
 bash build.sh "$PWD/workspace/output"
 ```
 
-The wrappers use Python 3.10+ and leave the input files in place. Start with an empty output directory. The default conversion produces Markdown, JSON and supplied attachments. To generate additional PDFs, install fpdf2 and run `./linkedin2md convert --pdf`.
+The wrappers use Python 3.10+ and leave the input files in place. Start with an empty output directory. The default conversion produces Markdown, JSON and supplied attachments. To generate additional PDFs, run `bash install.sh --pdf` to install pinned dependencies into `.venv`, then `./linkedin2md doctor --pdf` and run `./linkedin2md convert --pdf`.
 
 [Browse the generated index](examples/output/profiles.md). Open `workspace/output` as a vault in Obsidian. Start with `profiles.md`.
 

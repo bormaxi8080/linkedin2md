@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 set -eu
-root="$(cd "$(dirname "$0")" && pwd -P)"
 umask 077
-mkdir -p "$root/workspace/input" "$root/workspace/backup" "$root/workspace/output"
-python3 -B "$root/linkedin2md.py" --version
+cd "$(dirname "$0")"
+case "$*" in
+  ""|--pdf) ;;
+  *) echo 'Usage: bash install.sh [--pdf]' >&2; exit 2 ;;
+esac
+python3 -c 'import sys; sys.exit("Python 3.10 or newer required") if sys.version_info < (3, 10) else None'
+if [ -L workspace ] || [ -L .venv ]; then
+  echo "Refusing to install into symlinked directories" >&2
+  exit 1
+fi
+mkdir -p workspace/input workspace/output workspace/backup
+if [ "${1:-}" = --pdf ]; then
+  python3 -m venv .venv
+  .venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements-pdf.txt
+  .venv/bin/python -m pip check
+  exec ./linkedin2md doctor --pdf
+fi
+exec ./linkedin2md doctor

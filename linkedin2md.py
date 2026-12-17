@@ -259,11 +259,39 @@ def convert(args):
     rebuild(output)
 
 
+def doctor(args):
+    from importlib.metadata import version, PackageNotFoundError
+    print(f"linkedin2md {VERSION} · Python {sys.version.split()[0]}")
+    workspace = Path("workspace")
+    target = workspace if workspace.exists() else Path.cwd()
+    if not target.is_dir() or not os.access(target, os.W_OK) or target.is_symlink():
+        raise ValueError("Workspace is not writable or is a symlink")
+    print("Workspace: writable" if workspace.exists() else "Workspace: run bash install.sh to initialize")
+    if args.pdf:
+        from pdf_export import find_font
+        for line in (ROOT / "requirements-pdf.txt").read_text().splitlines():
+            if not line or line.startswith("#"):
+                continue
+            package, expected = line.split("==")
+            try:
+                actual = version(package)
+            except PackageNotFoundError as exc:
+                raise ValueError(f"Missing {package}. Run bash install.sh --pdf") from exc
+            if actual != expected:
+                raise ValueError(f"{package} {actual} installed, expected {expected}")
+            print(f"{package}: {actual}")
+        print("PDF font:", find_font(args.font))
+    print("Ready")
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=VERSION)
     commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("doctor", help="Check local prerequisites")
+    check.add_argument("--pdf", action="store_true", help="Check the optional PDF stack")
+    check.add_argument("--font", type=Path)
     convert_cmd = commands.add_parser("convert", help="Import local JSON Resume files")
     for name in ("input", "output", "backup"):
         convert_cmd.add_argument("--" + name, type=Path, default=Path("workspace") / name)
@@ -279,7 +307,9 @@ def main():
         cmd.add_argument("--dry-run", action="store_true", help="Check inputs without writing files")
     args = parser.parse_args()
     try:
-        if args.command == "convert":
+        if args.command == "doctor":
+            doctor(args)
+        elif args.command == "convert":
             convert(args)
         else:
             rebuild(safe_dir(args.output), args.dry_run)

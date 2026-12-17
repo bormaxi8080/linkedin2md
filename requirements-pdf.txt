@@ -1,0 +1,5 @@
+# Optional PDF renderer and its transitive dependencies.
+fpdf2==2.8.8
+defusedxml==0.7.1
+fonttools==4.63.0
+Pillow==12.3.0
