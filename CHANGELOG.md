@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.7.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.1) - 2026-12-17
+
+- Remove legacy input, output, backups and screenshots from reachable project history. Remove personal profile references in earlier documentation and use GitHub noreply addresses for contributor metadata.
+- Recreate the eight earlier annotated tags on sanitized commits under the one-time privacy exception. Read VERSIONING.md and use a fresh clone. External copies are outside this cleanup.
+
 ## [0.7.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.0) - 2026-12-17
 
 - Add 18 regression checks for conversion, relative links, fixture reproducibility, stable IDs, notes, validation, backups, restricted exports and PDF output.

@@ -13,7 +13,7 @@ Keep your vault out of shared sync folders unless everyone with access is author
 
 ## Migrating from 0.2
 
-Back up local changes before switching versions. Copy any records you are authorized to retain to a separate private location. Starting with 0.3, the root input, output and backup folders are excluded from tracking. Historical commits may still contain personal data. Earlier permissions were specific to the demonstrations described in [RIGHTS.md](RIGHTS.md).
+Back up local changes before switching versions. Copy any records you are authorized to retain to a separate private location. Starting with 0.3, the root input, output and backup folders are excluded from tracking. The v0.7.1 cleanup removed legacy records from the published branch and tags. Earlier clones, forks, caches and downloaded archives may still contain personal data. See [the migration notice](VERSIONING.md). Earlier permissions were specific to the demonstrations described in [RIGHTS.md](RIGHTS.md).
 
 ## Conversion modes
 
