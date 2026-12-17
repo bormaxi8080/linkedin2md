@@ -1,5 +1,6 @@
 #!/bin/bash
-https://github.com/bormaxi8080/linkedin2md.git
+set -euo pipefail
+umask 077
 
 #bash build.sh "/Volumes/Transcend/projects/linkedin2md/output"
 
@@ -26,19 +27,14 @@ CURRENT_PATH="$PWD"
 # files counter
 COUNTER=0;
 
-# delete main .md database file
-rm -rf "$BUILD_PATH/.profiles.md"
-
-# remove database file
-rm -rf "$BUILD_PATH/profiles.md"
-
-BUILD_TEXT="# Profiles list:
-"
-echo "$BUILD_TEXT" > "$BUILD_PATH"/"profiles.md"
+[[ -n "$BUILD_PATH" && -d "$BUILD_PATH/resume" ]] || exit 1
+INDEX="$(mktemp "$BUILD_PATH/.profiles.XXXXXXXX")"
+trap 'rm -f -- "$INDEX"' EXIT
+printf '# Profiles list\n\n' > "$INDEX"
 
 # main profiles loop
-for profile_dir in $(find "$BUILD_PATH/resume" -depth 1 -type d)
-do
+for profile_dir in "$BUILD_PATH"/resume/*; do
+  [[ -d "$profile_dir" && ! -L "$profile_dir" ]] || continue
   PROFILE_TEXT=""
 
   # shellcheck disable=SC2006
@@ -91,14 +87,14 @@ $label
 ----
 "
 
-    echo "$PROFILE_TEXT" >> "$BUILD_PATH"/"profiles.md"
+    echo "$PROFILE_TEXT" >> "$INDEX"
   fi
 
   # shellcheck disable=SC2219
   let "COUNTER+=1";
 done
 
-#echo "$BUILD_TEXT" > "$BUILD_PATH"/"profiles.md"
+mv "$INDEX" "$BUILD_PATH/profiles.md"
 
 echo "$COUNTER profiles processed"
 echo "Done"

@@ -49,7 +49,7 @@ and output structure:
 
 And then run magic shell with yout path parameters:
 
-> sudo bash update.sh "/Volumes/Transcend/projects/linkedin2md/input" "/Volumes/Transcend/projects/linkedin2md/output" "/Volumes/Transcend/projects/linkedin2md/backup"
+> bash update.sh "/Volumes/Transcend/projects/linkedin2md/input" "/Volumes/Transcend/projects/linkedin2md/output" "/Volumes/Transcend/projects/linkedin2md/backup"
 
 You can see all profiles transformation process in your Terminal:
 
@@ -79,7 +79,7 @@ And also
 
 profiles.md file contains all profiles short data and links. You can run command for rebuild it with tour specific output path:
 
-> sudo bash build.sh "/Volumes/Transcend/projects/linkedin2md/output"
+> bash build.sh "/Volumes/Transcend/projects/linkedin2md/output"
 
 
 And so, run it again for more profiles:
@@ -95,8 +95,7 @@ and resumes in markdown:
 
 
 
-*Note: In the examples above, I use the sudo command because in my structure the project is in a secure container and access to it is restricted.
-In general, the use of sudo is not required.
+Run these scripts as your normal user. Keep the source, destination and backup directories separate. Original input files remain in place.
 
 
 ### Why markdown and resume json format?

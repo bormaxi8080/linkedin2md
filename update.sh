@@ -11,12 +11,20 @@ if [ ${#@} -lt 3 ]; then
     exit 1;
 fi
 
-SOURCE_PATH=$1
-DESTINATION_PATH=$2
-BACKUP_PATH=$3
+set -euo pipefail
+umask 077
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+SOURCE_PATH="$(cd "${1:?Missing source}" && pwd -P)"
+DESTINATION_PATH="$(cd "${2:?Missing destination}" && pwd -P)"
+BACKUP_PATH="$(cd "${3:?Missing backup}" && pwd -P)"
+for first in "$SOURCE_PATH" "$DESTINATION_PATH" "$BACKUP_PATH"; do
+  [[ "$first" != / ]] || exit 1
+done
+[[ "$SOURCE_PATH" != "$DESTINATION_PATH" && "$SOURCE_PATH" != "$BACKUP_PATH" && "$BACKUP_PATH" != "$DESTINATION_PATH" ]] || exit 1
+mkdir -p "$DESTINATION_PATH/resume"
 
 REGENERATE=0
-if [ "$4" ]
+if [ "${4:-}" ]
 then
   if [ "$4" == 1 ]
   then
@@ -27,7 +35,8 @@ then
 fi
 
 # temp path
-TMP="./tmp"
+RUN_DIR="$(mktemp -d)"
+trap 'rm -rf -- "$RUN_DIR"' EXIT
 
 # remember current path
 CURRENT_PATH="$PWD"
@@ -42,10 +51,6 @@ echo ""
 echo "Start resume building..."
 echo ""
 
-# remove trash
-rm -rf "$SOURCE_PATH"/".DS_Store"
-rm -rf "$TMP"/".DS_Store"
-
 # files counter
 COUNTER=0;
 
@@ -56,8 +61,9 @@ SEPARATOR="----"
 PROFILE_TEXT=""
 
 # JSON processing
-for file in $(find "$SOURCE_PATH" -depth 1 -type f)
-do
+for file in "$SOURCE_PATH"/*; do
+  [[ -f "$file" && ! -L "$file" ]] || continue
+  TMP="$(mktemp -d "$RUN_DIR/profile.XXXXXXXX")"
   # shellcheck disable=SC2006
   base_name=`basename "$file"`
   echo "Processing file: $base_name"
@@ -71,9 +77,10 @@ do
   if [ "$extension" = "json" ]
   then
     # shellcheck disable=SC2001
-    profile_name=$(echo "$profile_name" | sed 's/.resume//g')
+    profile_name="${profile_name%.resume}"
   fi
 
+  [[ -n "$profile_name" && "$profile_name" != .* ]] || exit 1
   # mk profile directory if not exists
   DIR=$DESTINATION_PATH"/resume/"$profile_name
   if [ ! -d "$DIR" ]; then
@@ -88,31 +95,18 @@ do
     ## TODO: check INVALID resume verification parameters
 
     # validate resume
-    node HackMyResume/src/cli/index.js validate "$file" -d
+    node "$ROOT/HackMyResume/src/cli/index.js" validate "$file" -d
     # analyze resume
-    node HackMyResume/src/cli/index.js analyze "$file" --debug
+    node "$ROOT/HackMyResume/src/cli/index.js" analyze "$file" --debug
 
     # build resumes in such formats
-    #node HackMyResume/src/cli/index.js build "$file" TO "$TMP"/"${profile_name%.*}".all
-    node HackMyResume/src/cli/index.js build "$file" TO "$TMP"/"${profile_name%.*}".md \
-    "$TMP"/"${profile_name%.*}".pdf -d
+    #node "$ROOT/HackMyResume/src/cli/index.js" build "$file" TO "$TMP"/"${profile_name}".all
+    node "$ROOT/HackMyResume/src/cli/index.js" build "$file" TO "$TMP"/"${profile_name}".md \
+    "$TMP"/"${profile_name}".pdf -d
 
-    #rm -rf "$TMP"/"${profile_name%.*}.json"
-    #rm -rf "$TMP"/"${profile_name%.*}.doc"
-    rm -rf "$TMP"/"${profile_name%.*}.pdf.html"
-    rm -rf "$TMP"/"modern-pdf.css"
-
-    cp "$file" "$BACKUP_PATH"
-    mv "$file" "$TMP"
-
-    cd $TMP
-    # shellcheck disable=SC2035
-    cp * "$DIR"
-
-    # shellcheck disable=SC2035
-    rm -rf *.*
-    # shellcheck disable=SC2103
-    cd ..
+    [[ -s "$TMP/$profile_name.md" && -s "$TMP/$profile_name.pdf" ]]
+    cp "$file" "$BACKUP_PATH/"
+    cp "$file" "$TMP/$profile_name.md" "$TMP/$profile_name.pdf" "$DIR/"
 
     # write special profile summary file if it NOT exists only
     # as concept this is a minimalist script and data storage without profile exists and other checking
@@ -174,35 +168,35 @@ do
         label="${label%\"}"
         label="${label#\"}"
         label_origin=$label
-        if [ "label" != "" ]
+        if [[ -n "$label" && "$label" != null ]]
         then
           label="$label\n"
         fi
 
         email="${email%\"}"
         email="${email#\"}"
-        if [ "email" != "" ]
+        if [[ -n "$email" && "$email" != null ]]
         then
           email="Email: <a href='mailto:$email'>$email</a>  "
         fi
 
         phone="${phone%\"}"
         phone="${phone#\"}"
-        if [ "phone" != "" ]
+        if [[ -n "$phone" && "$phone" != null ]]
         then
           phone="Phone: $phone"
         fi
 
         url="${url%\"}"
         url="${url#\"}"
-        if [ "url" != "" ]
+        if [[ -n "$url" && "$url" != null ]]
         then
           url="Url: $url\n"
         fi
 
         summary="${summary%\"}"
         summary="${summary#\"}"
-        if [ "summary" != "" ]
+        if [[ -n "$summary" && "$summary" != null ]]
         then
           summary="$summary\n"
         fi
@@ -256,30 +250,27 @@ $label_origin
   # PDF (original)
   if [ "$extension" = "pdf" ]
   then
-    rm -rf "$DIR"/"$profile_name.original.$extension"
     cp "$file" "$DIR"/"$profile_name.original.$extension"
     cp "$file" "$BACKUP_PATH"/"$profile_name.original.$extension"
-    rm -rf "$file"
+
   fi
 
   # VCF
   if [ "$extension" = "vcf" ]
   then
-    rm -rf "$DIR"/"$base_name"
     cp "$file" "$BACKUP_PATH"
-    mv "$file" "$DIR"
+    cp "$file" "$DIR/"
   fi
 
   # JPEG
   if [ "$extension" = "jpeg" ]
   then
-    rm -rf "$DIR"/"$base_name"
     cp "$file" "$BACKUP_PATH"
-    mv "$file" "$DIR"
+    cp "$file" "$DIR/"
   fi
 
   # shellcheck disable=SC2219
-  let "COUNTER+=1";
+  ((COUNTER+=1));
   echo ""
 done
 
