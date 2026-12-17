@@ -330,9 +330,9 @@ def doctor(args):
     if args.pdf:
         from pdf_export import find_font
         for line in (ROOT / "requirements-pdf.txt").read_text().splitlines():
-            if not line or line.startswith("#"):
+            if "==" not in line or line.startswith("#"):
                 continue
-            package, expected = line.split("==")
+            package, expected = line.split()[0].split("==")
             try:
                 actual = version(package)
             except PackageNotFoundError as exc:

@@ -78,3 +78,7 @@ Process only lawfully obtained documents. Respect the rights of the people repre
 The [MIT License](LICENSE) covers original software and fictional fixtures. Read [profile and media rights](RIGHTS.md) for historical examples.
 
 [Support the project](https://www.buymeacoffee.com/osintech)
+
+## Publication checks
+
+PDF installation requires Python 3.11+ and compatible wheels. Markdown still supports Python 3.10+. In a fresh clone, enable the staged and outgoing checks with `git config --local core.hooksPath .githooks`. If you use existing hooks, integrate the two scripts manually. Inspect changes before pushing. CI runs after upload.

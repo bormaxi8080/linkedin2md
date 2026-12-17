@@ -9,3 +9,11 @@ Before submitting, reproduce your change with the [example files](examples/READM
 Run `python3 -B -m unittest discover -s tests -v` for offline tests and `shellcheck linkedin2md install.sh update.sh build.sh` for the Bash entry points. For the optional renderer, run `bash install.sh --pdf` then `.venv/bin/python -B -m unittest discover -s tests -v`.
 
 The suite checks tracked links, the version and fixture reproducibility. The file checks detect common publication mistakes, not every possible form of personal data. Review staged files manually.
+
+## Publication checks
+
+PDF installation requires Python 3.11+ and compatible wheels. Markdown still supports Python 3.10+. In a fresh clone, enable the staged and outgoing checks with `git config --local core.hooksPath .githooks`. If you use existing hooks, integrate the two scripts manually. Inspect changes before pushing. CI runs after upload.
+
+Run `python3 tools/check_publication.py` on the index. To locate a reported entry, number the paths in `LC_ALL=C git ls-files | LC_ALL=C sort | cat -n` for ordinary ASCII paths. The scanner rejects common contact patterns, private directories, non-text files and changes to the approved fictional fixture digest. Review any fixture update independently before updating that digest.
+
+Weekly and pull request checks run CodeQL and `python3 tools/audit_pdf.py`. The audit compares wheel hashes, PyPI advisories and the CycloneDX inventory in docs/pdf.cdx.json. For a reviewed pin update run `python3 tools/audit_pdf.py --refresh`, inspect every difference and retest PDF installation in a clean environment.

@@ -13,8 +13,9 @@ if [ -L workspace ] || [ -L .venv ]; then
 fi
 mkdir -p workspace/input workspace/output workspace/backup
 if [ "${1:-}" = --pdf ]; then
+  python3 -c 'import sys; sys.exit("Optional PDF support requires Python 3.11+") if sys.version_info < (3, 11) else None'
   python3 -m venv .venv
-  .venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements-pdf.txt
+  .venv/bin/python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements-pdf.txt
   .venv/bin/python -m pip check
   exec ./linkedin2md doctor --pdf
 fi
