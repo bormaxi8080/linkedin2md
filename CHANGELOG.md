@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.4.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.4.0) - 2026-12-17
+
+- Publish three fictional profiles and one example vCard. Remove historical screenshots, animations and personal examples from the current documentation.
+- Retain the scope of historical consent in RIGHTS.md. Use authorized local files as the starting point for the guide.
+
 ## [0.3.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.3.0) - 2026-12-17
 
 - Stop tracking input, backup and output directories. Preserve the history of earlier demonstrations. Read PRIVACY.md before updating an existing checkout.

@@ -1,0 +1,12 @@
+{
+  "basics": {
+    "name": "Sam Sample",
+    "label": "Technical writer"
+  },
+  "projects": [
+    {
+      "name": "Sample handbook",
+      "description": "A short guide to maintaining offline documentation."
+    }
+  ]
+}
