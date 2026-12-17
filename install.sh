@@ -1,23 +1,13 @@
 #!/bin/bash
 
-echo "Configure directories..."
-
-#mkdir HackMyResume
-
-mkdir backup
-
-mkdir output
-cd output
-mkdir resume
-
-# shellcheck disable=SC2103
-cd ..
-mkdir tmp
-
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+mkdir -p workspace/{input,output/resume,backup}
 echo "Installing HackMyResume..."
 git clone "https://github.com/bormaxi8080/HackMyResume.git"
 cd HackMyResume
-sudo npm install hackmyresume
+npm install hackmyresume
 cd ..
 
 #echo "Installing jq..."

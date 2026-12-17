@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.3.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.3.0) - 2026-12-17
+
+- Stop tracking input, backup and output directories. Preserve the history of earlier demonstrations. Read PRIVACY.md before updating an existing checkout.
+- Create private workspace directories and ignore common resume files and local settings.
+
 ## [0.2.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.2.0) - 2026-12-17
 
 - Keep source files after conversion. Use separate paths for source, destination and backup and run without elevated privileges.

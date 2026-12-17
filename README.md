@@ -1,5 +1,7 @@
 # linkedin2md
 
+[Privacy and migration](PRIVACY.md) · [Changelog](CHANGELOG.md)
+
 This repository illustrates a scheme for building a simple resume/profile database based on a minimalist approach and storing structured profile information in markdown format.
 
 ### Basic concepts
@@ -49,7 +51,7 @@ and output structure:
 
 And then run magic shell with yout path parameters:
 
-> bash update.sh "/Volumes/Transcend/projects/linkedin2md/input" "/Volumes/Transcend/projects/linkedin2md/output" "/Volumes/Transcend/projects/linkedin2md/backup"
+> bash update.sh "$PWD/workspace/input" "$PWD/workspace/output" "$PWD/workspace/backup"
 
 You can see all profiles transformation process in your Terminal:
 
@@ -79,7 +81,7 @@ And also
 
 profiles.md file contains all profiles short data and links. You can run command for rebuild it with tour specific output path:
 
-> bash build.sh "/Volumes/Transcend/projects/linkedin2md/output"
+> bash build.sh "$PWD/workspace/output"
 
 
 And so, run it again for more profiles:
