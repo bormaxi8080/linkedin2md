@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.10.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.0) - 2026-12-17
+
+- Add a promotional banner featuring Diana with separate permission for its use. Limit the publication exception to the reviewed file path and SHA-256 digest.
+
 ## [0.9.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.1) - 2026-12-17
 
 - Document the transition to checked pull requests and immutable release tags after this release. Tag the merged commit instead of pushing main directly.
