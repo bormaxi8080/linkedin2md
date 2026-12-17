@@ -22,6 +22,7 @@ def git(*args):
 
 # Only reviewed, metadata-free exports qualify. Never exempt the directory.
 ARTWORK = {
+    "assets/promo/example.webp": "74d41784d775ecad591cc79e95a29ed0ba403fa10b738f7bece399a32182ffa7",
     "assets/promo/banner.webp": "2fec2f02251180d99ee7d90ef503c17eef8630d9918eed96243c2c56c8fcc4db",
 }
 

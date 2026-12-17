@@ -4,7 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor ve
 
 ## [0.10.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.0) - 2026-12-17
 
-- Add a promotional banner featuring Diana with separate permission for its use. Limit the publication exception to the reviewed file path and SHA-256 digest.
+- Add a promotional banner featuring Diana with separate permission for its use. Limit the publication exception to the reviewed file paths and SHA-256 digests.
+- Refresh both README guides with a first-name-only portrait credit and a walkthrough from fictional JSON to Markdown and PDF. Use the banner for the GitHub social preview.
 
 ## [0.9.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.1) - 2026-12-17
 
