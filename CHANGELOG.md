@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.9.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.1) - 2026-12-17
+
+- Document the transition to checked pull requests and immutable release tags after this release. Tag the merged commit instead of pushing main directly.
+- Add a private reporting link and a checklist for repository security settings.
+
 ## [0.9.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.0) - 2026-12-17
 
 - Require Python 3.11+ for optional PDF installation and upgrade Pillow to 13.0.0. Markdown remains compatible with 3.10. Recreate the PDF environment on a supported interpreter.
