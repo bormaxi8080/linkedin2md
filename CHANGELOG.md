@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.10.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.1) - 2026-12-17
+
+- Check license notices, media and dependency files in CI. See the [rights review procedure](.github/RIGHTS_REVIEW.md).
+
 ## [0.10.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.0) - 2026-12-17
 
 - Add a promotional banner featuring Diana with separate permission for its use. Limit the publication exception to the reviewed file paths and SHA-256 digests.
