@@ -14,3 +14,9 @@ Keep your vault out of shared sync folders unless everyone with access is author
 ## Migrating from 0.2
 
 Back up local changes before switching versions. Copy any records you are authorized to retain to a separate private location. Starting with 0.3, the root input, output and backup folders are excluded from tracking. Historical commits may still contain personal data. Earlier permissions were specific to the demonstrations described in [RIGHTS.md](RIGHTS.md).
+
+## Conversion modes
+
+Use a separate empty output directory for each mode. The default copies supplied records and attachments. `--no-contacts` removes common structured contact fields and skips attachments. Names, filenames, free text and custom fields can still identify people. `--redact` writes deterministic pseudonyms and section counts only. Pseudonyms derived from filenames can be guessed. Review any export before sharing.
+
+All modes keep the original JSON in a private, content-addressed backup. Existing notes and earlier output are never sanitized by switching modes. Use a fresh directory for a new export. `--dry-run` validates input structure without creating files.

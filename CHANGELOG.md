@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.5.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.5.0) - 2026-12-17
+
+- Replace the shell processing pipeline with a local Python 3.10+ converter. Keep update.sh and build.sh as wrappers. Start with an empty output folder, then re-import by filename.
+- Generate relative links, preserve separate notes, back up regenerated summaries and index only available files. Publish a reproducible example vault.
+- Add --dry-run, --no-contacts and --redact. Backups always contain source records. PDF generation now requires explicit --pdf and fpdf2.
+
 ## [0.4.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.4.0) - 2026-12-17
 
 - Publish three fictional profiles and one example vCard. Remove historical screenshots, animations and personal examples from the current documentation.

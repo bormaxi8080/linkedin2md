@@ -1,0 +1,36 @@
+{
+  "basics": {
+    "name": "Alex Example",
+    "label": "Research analyst",
+    "email": "alex@example.com",
+    "location": {
+      "countryCode": "CA"
+    },
+    "summary": "Builds searchable collections of open research.",
+    "profiles": [
+      {
+        "network": "Portfolio",
+        "url": "https://example.com/alex"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Example Research Lab",
+      "position": "Analyst",
+      "startDate": "2023-01",
+      "highlights": [
+        "Built a catalog of 400 public reports."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Data analysis",
+      "keywords": [
+        "SQL",
+        "Python"
+      ]
+    }
+  ]
+}

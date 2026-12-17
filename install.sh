@@ -1,19 +1,6 @@
-#!/bin/bash
-
-set -euo pipefail
+#!/usr/bin/env bash
+set -eu
+root="$(cd "$(dirname "$0")" && pwd -P)"
 umask 077
-cd "$(dirname "$0")"
-mkdir -p workspace/{input,output/resume,backup}
-echo "Installing HackMyResume..."
-git clone "https://github.com/bormaxi8080/HackMyResume.git"
-cd HackMyResume
-npm install hackmyresume
-cd ..
-
-#echo "Installing jq..."
-## MacOS:
-#brew install jq
-## or Linux:
-#sudo apt-get install jq
-
-echo "Done"
+mkdir -p "$root/workspace/input" "$root/workspace/backup" "$root/workspace/output"
+python3 -B "$root/linkedin2md.py" --version
