@@ -1,30 +1,74 @@
 # linkedin2md
 
-Convert authorized local JSON Resume files into Markdown notes for Obsidian. Keep PDF originals and vCards alongside a searchable profile index. No platform login is needed.
+Turn local [JSON Resume](https://jsonresume.org/) files into a linked collection of Markdown profiles. Open the folder in Obsidian, browse it on disk or generate PDFs for offline reading.
 
-[Examples](examples/README.md) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+**[Explore the example vault](examples/output/profiles.md)** · [Русский](README.ru.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
-## Try the fictional examples
+## Try it with fictional data
 
-Run from the project root. Use a separate empty workspace for the demo.
+Use Python 3.10+ and Bash on macOS or Linux. From a fresh checkout, run these commands as your normal user. The Markdown workflow runs offline with the Python standard library.
 
 ```bash
 bash install.sh
-cp examples/input/* workspace/input/
-bash update.sh "$PWD/workspace/input" "$PWD/workspace/output" "$PWD/workspace/backup"
-bash build.sh "$PWD/workspace/output"
+./linkedin2md convert --input examples/input --dry-run
+./linkedin2md convert --input examples/input
 ```
 
-The wrappers use Python 3.10+ and leave the input files in place. Start with an empty output directory. The default conversion produces Markdown, JSON and supplied attachments. To generate additional PDFs, run `bash install.sh --pdf` to install pinned dependencies into `.venv`, then `./linkedin2md doctor --pdf` and run `./linkedin2md convert --pdf`.
+Open `workspace/output/profiles.md`. You should see three profiles, including a Cyrillic example. Follow a summary link and add a note to `notes.md`. Repeating the import preserves that file.
 
-[Browse the generated index](examples/output/profiles.md). Open `workspace/output` as a vault in Obsidian. Start with `profiles.md`.
+## Import your own records
 
-## Responsible use
+Keep your working vault separate from the demo. Use only material you are authorized to process. Make a private directory named `resumes` in your home folder and put your files there.
 
-Use documents you own or have permission to process. Respect platform terms, privacy and applicable agreements. This project is independent of LinkedIn. It neither collects profiles from LinkedIn nor requires browser extensions.
+```bash
+./linkedin2md convert --input "$HOME/resumes" --output workspace/vault --backup workspace/private-backup
+./linkedin2md index --output workspace/vault
+```
 
-## License
+| Local input | Result |
+| --- | --- |
+| `Alex.resume.json` or `Alex.json` with `basics.name` | Markdown resume, source JSON, summary, notes and index entry |
+| `Alex.pdf` | Original PDF preserved separately |
+| `Alex.vcf` | Contact card linked without parsing |
+| `Alex.jpg` or `Alex.jpeg` | Linked photo |
+| `--pdf` | Additional PDF rendered from the resume |
 
-The [MIT License](LICENSE) covers the original scripts. See [profile and media rights](RIGHTS.md) for historical demonstrations.
+The filename stem identifies a profile. Every attachment needs a matching JSON file. The converter reads local files only. It does not extract text from PDFs or collect data from websites.
 
-[Support this project](https://www.buymeacoffee.com/osintech)
+## Choose an output mode
+
+| Option | What changes |
+| --- | --- |
+| `--dry-run` | Validate inputs and directories without writing |
+| `--no-contacts` | Omit standard contact fields and attachments. Names and free text remain. |
+| `--redact` | Export deterministic aliases and section counts only |
+| `--regenerate` | Back up and rebuild summary cards, preserving separate notes |
+
+**Use a fresh directory for each mode.** Backups contain the original JSON even in restricted modes. Review every export before sharing. Read [privacy and migration](PRIVACY.md) before using real records.
+
+## Optional PDFs
+
+```bash
+bash install.sh --pdf
+./linkedin2md doctor --pdf
+./linkedin2md convert --input examples/input --pdf --regenerate
+```
+
+This optional step uses the network to install [pinned packages](requirements-pdf.txt) into `.venv`. Use `--font /path/to/font.ttf` to select a local Unicode font that covers your languages and permits embedding.
+
+## Guides
+
+- [Installation and diagnostics](docs/installation.md)
+- [File layout, backups and repeat imports](docs/architecture.md)
+- [Examples and migration from the Bash scripts](docs/examples.md)
+- [Obsidian notes and navigation](docs/obsidian.md)
+- [Design history](docs/research-notes.md) and [troubleshooting](docs/troubleshooting.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Versioning](VERSIONING.md)
+
+## Responsible use and license
+
+Process only lawfully obtained documents. Respect the rights of the people represented, contractual obligations and platform terms. Permission from a profile owner does not waive a platform’s rules. This independent project has no affiliation with LinkedIn.
+
+The [MIT License](LICENSE) covers original software and fictional fixtures. Read [profile and media rights](RIGHTS.md) for historical examples.
+
+[Support the project](https://www.buymeacoffee.com/osintech)
