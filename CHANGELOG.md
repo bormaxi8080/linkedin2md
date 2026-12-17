@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.7.2](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.2) - 2026-12-17
+
+- Remove five unused icons and the test exemption for the old PDF icon.
+- Clarify the scope of consent, licensing, trademark attribution and private correction or removal requests.
+
 ## [0.7.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.1) - 2026-12-17
 
 - Remove legacy input, output, backups and screenshots from reachable project history. Remove personal profile references in earlier documentation and use GitHub noreply addresses for contributor metadata.

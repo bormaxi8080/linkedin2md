@@ -1,13 +1,15 @@
-# Profile and media rights
+# Rights and permissions
 
-## Historical demonstration
+## Published examples
 
-The current examples use fictional records. The following notice concerns earlier Git revisions.
+All current examples are fictional. One individual personally authorized the use of their profile in an earlier demonstration. The maintainer has removed that example from the published branch and tags. This historical consent grants no permission to use anyone's personal information elsewhere.
 
-The maintainer confirms that the individual featured in an earlier demonstration personally authorized the use of her profile data to demonstrate the conversion workflow in this repository. To the best of the maintainer’s knowledge, this use falls within her consent, respects her rights and complies with the applicable terms of use.
+## Code and materials
 
-Her consent is specific to this demonstration. It does not grant others permission to collect, republish or use her data for other purposes. It does not cover other people’s records or waive any platform terms or third-party rights.
+The [MIT License](LICENSE) covers the original software and fictional fixtures. You retain responsibility for permissions covering your documents, photos, contact information and generated exports. The project grants no rights to third-party materials. Check that any local fonts you select permit PDF embedding. External software, formats and trademarks remain subject to their own terms.
 
-## Software and examples
+LinkedIn is a trademark of LinkedIn Corporation. This independent project is not sponsored, endorsed or operated by LinkedIn. It processes local files only.
 
-The [MIT License](LICENSE) covers original project software and fictional test fixtures. Real profiles, contact cards, photos, PDFs, screenshots, exports and records under input/, output/ and backup/ are excluded. Permission to display an example here does not authorize republication or use of personal information elsewhere. Obtain permission from the relevant parties or use synthetic examples.
+## Request a correction or removal
+
+Use the [private reporting instructions](SECURITY.md). Send the file path, version or public link, your relationship to the material and the requested correction. Please avoid including the original document or additional personal data. The maintainer can review published project files but cannot directly remove other people's copies.

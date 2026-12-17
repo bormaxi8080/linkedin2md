@@ -177,11 +177,7 @@ class PublishedFiles(unittest.TestCase):
     def test_no_private_directories(self):
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
         for path in tracked:
-            self.assertFalse(path.startswith(("input/", "output/", "backup/", "workspace/", "images/")), path)
-            if path == "icons/pdf.jpeg":
-                self.assertEqual(subprocess.check_output(["git", "hash-object", path], cwd=ROOT).strip(),
-                                 b"2ae1b73791262a7419fe354bb62936344be68ffc")
-                continue
+            self.assertFalse(path.startswith(("input/", "output/", "backup/", "workspace/", "images/", "icons/")), path)
             if path.lower().endswith((".vcf", ".resume.json", ".pdf", ".jpeg", ".jpg")):
                 self.assertTrue(path.startswith("examples/"), path)
                 for address in re.findall(rb"[\w.+-]+@[\w.-]+\.\w+", (ROOT / path).read_bytes()):
