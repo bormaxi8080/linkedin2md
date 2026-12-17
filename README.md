@@ -191,3 +191,7 @@ I am looking into collaborating to transform and enrich your resume databases. I
 I will be grateful for donations to this project:
 
 
+
+## License
+
+The [MIT License](LICENSE) covers `build.sh`, `install.sh` and `update.sh`. See [profile and media rights](RIGHTS.md) before reusing any example.
