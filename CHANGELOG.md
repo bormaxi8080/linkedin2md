@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.7.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.0) - 2026-12-17
+
+- Add 18 regression checks for conversion, relative links, fixture reproducibility, stable IDs, notes, validation, backups, restricted exports and PDF output.
+- Run ShellCheck and the core suite on Linux with Python 3.10, 3.12 and 3.14. Check the optional PDF installation on Python 3.12.
+
 ## [0.6.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.6.1) - 2026-12-17
 
 - Add English and Russian quick starts, workflow notes, Obsidian navigation, migration, privacy and troubleshooting guidance.

@@ -65,6 +65,10 @@ This optional step uses the network to install [pinned packages](requirements-pd
 - [Design history](docs/research-notes.md) and [troubleshooting](docs/troubleshooting.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Versioning](VERSIONING.md)
 
+## Checks
+
+Run `python3 -B -m unittest discover -s tests -v`. The [test guide](CONTRIBUTING.md) covers PDF tests and ShellCheck. [GitHub Actions](https://github.com/bormaxi8080/linkedin2md/actions/workflows/checks.yml) checks Python 3.10, 3.12 and 3.14 on Linux.
+
 ## Responsible use and license
 
 Process only lawfully obtained documents. Respect the rights of the people represented, contractual obligations and platform terms. Permission from a profile owner does not waive a platform’s rules. This independent project has no affiliation with LinkedIn.
