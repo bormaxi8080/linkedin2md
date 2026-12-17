@@ -41,10 +41,12 @@ The filename stem identifies a profile. Every attachment needs a matching JSON f
 | --- | --- |
 | `--dry-run` | Validate inputs and directories without writing |
 | `--no-contacts` | Omit standard contact fields and attachments. Names and free text remain. |
-| `--redact` | Export deterministic aliases and section counts only |
+| `--redact` | Export fresh aliases and section counts only. Use `--alias-key` for repeatable pseudonyms |
+| `--strict-privacy` | Fresh aliases, counts only, no original backups or conversion logs |
+| `--no-backup` / `--no-attachments` | Skip extra copies or attachments independently in full mode |
 | `--regenerate` | Back up and rebuild summary cards, preserving separate notes |
 
-**Use a fresh directory for each mode.** Backups contain the original JSON even in restricted modes. Review every export before sharing. Read [privacy and migration](PRIVACY.md) before using real records.
+**Use a fresh directory for each mode.** Restricted exports skip backups by default. `--with-backup` stores the original JSON privately and is incompatible with strict mode. Full mode backs up originals by default. Review every export before sharing. Read [privacy and migration](PRIVACY.md) before using real records.
 
 ## Optional PDFs
 

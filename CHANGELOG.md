@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.8.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.8.0) - 2026-12-17
+
+- Restricted modes now skip source backups by default. Use --with-backup to opt in. Full mode accepts --no-backup and --no-attachments.
+- Replace guessable aliases with fresh keyed pseudonyms, or use a private key for repeatability. Start a fresh vault when migrating. Add --strict-privacy and --no-logs.
+- Add a separate retention preview with explicit --apply for verified old backups. Existing records and copies are not automatically purged.
+
 ## [0.7.2](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.7.2) - 2026-12-17
 
 - Remove five unused icons and the test exemption for the old PDF icon.

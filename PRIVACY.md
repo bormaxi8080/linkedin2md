@@ -17,6 +17,26 @@ Back up local changes before switching versions. Copy any records you are author
 
 ## Conversion modes
 
-Use a separate empty output directory for each mode. The default copies supplied records and attachments. `--no-contacts` removes common structured contact fields and skips attachments. Names, filenames, free text and custom fields can still identify people. `--redact` writes deterministic pseudonyms and section counts only. Pseudonyms derived from filenames can be guessed. Review any export before sharing.
+Start with a fresh output directory for each mode. The source is never deleted. Existing backups and exports from older versions are unaffected.
 
-All modes keep the original JSON in a private, content-addressed backup. Existing notes and earlier output are never sanitized by switching modes. Use a fresh directory for a new export. `--dry-run` validates input structure without creating files.
+- Full mode copies supplied records and attachments. Use `--no-attachments` to omit supplied sidecars. `--no-backup` disables the extra backup copy, leaving identifiable data in the output.
+- `--no-contacts` strips common structured contact fields and skips attachments. Names, filenames, free text and custom fields can still identify individuals.
+- `--redact` writes only a random alias and section counts for each record. Repeating a run requires a fresh empty output unless a stable key was used.
+- `--strict-privacy` combines random aliases with counts only, no backups and no conversion logs. It rejects stable keys and explicit backups.
+- `--no-logs` suppresses normal conversion output and file-specific diagnostics. The shell, operating system and other tools may keep independent records.
+
+Restricted exports skip backups by default from v0.8.0. Explicit `--with-backup` retains the original JSON, including sensitive fields. Summary regeneration requires backups. Use `--dry-run` to check inputs without writing. Review exports before sharing. Counts and external context can still identify people.
+
+## Repeatable pseudonyms
+
+For longitudinal work with `--redact`, supply `--alias-key /private/path/to/key`. Use a file containing 32 cryptographically random bytes outside the repository and all data folders, readable only by its owner (0600 on Unix). Keep each study’s key separate. Never publish it. HMAC-SHA256 derives a 128-bit alias from that secret and the filename stem. A fingerprint in the vault detects key changes. A new key needs a fresh vault. A leaked key can enable guessing filenames.
+
+## Backup retention
+
+Backups are not encrypted by the converter. Use local encrypted storage and restrict directory access to the current user. `--backup-dir` and `--backup` are equivalent. To preview files older than 30 days in a dedicated backup folder, run
+
+```bash
+./linkedin2md prune-backups --backup-dir workspace/backup --backup-retention-days 30
+```
+
+Only add `--apply` after reviewing the count. This permanently deletes qualifying regular files whose content matches the SHA-256 folder name. Age is based on the file modification time, even when an identical backup was reused recently. This does not purge original inputs, exports, the vault, snapshots or synchronized copies.

@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import os
+import time
 from pathlib import Path
 import re
 import shutil
@@ -99,6 +101,8 @@ class Workflow(unittest.TestCase):
         self.cli("convert", "--no-contacts")
         self.assertFalse(list(self.output.rglob("*.vcf")))
         self.assertNotIn(b"alex@example.com", b"".join(snapshot(self.output).values()))
+        self.assertFalse(self.backup.exists())
+        self.cli("convert", "--no-contacts", "--with-backup")
         self.assertIn(b"alex@example.com", b"".join(snapshot(self.backup).values()))
         self.cli("convert", "--redact", fails=True)
 
@@ -109,6 +113,50 @@ class Workflow(unittest.TestCase):
             self.assertNotIn(value, content)
         self.assertEqual(len(list(self.output.rglob("*.json"))), 3)
         self.cli("convert", fails=True)
+
+    def test_strict_random_and_silent(self):
+        self.assertEqual(self.cli("convert", "--strict-privacy"), "")
+        second = self.work / "alternate"
+        self.cli("convert", "--redact", "--output", second)
+        self.assertFalse(self.backup.exists())
+        self.assertTrue(set(snapshot(second)).isdisjoint(p for p in snapshot(self.output)
+                                                         if p.parts[0] == "resume"))
+        self.cli("convert", "--strict-privacy", "--with-backup", fails=True)
+        self.cli("convert", "--redact", fails=True)
+
+    def test_private_key(self):
+        key = self.work / "secret.key"
+        key.write_bytes(os.urandom(32))
+        key.chmod(0o600)
+        self.cli("convert", "--redact", "--alias-key", key)
+        before = snapshot(self.output)
+        self.cli("convert", "--redact", "--alias-key", key)
+        self.assertEqual(before, snapshot(self.output))
+        key.write_bytes(os.urandom(32))
+        self.cli("convert", "--redact", "--alias-key", key, fails=True)
+        self.assertEqual(before, snapshot(self.output))
+        self.assertFalse(self.backup.exists())
+
+    def test_expiry_is_opt_in(self):
+        self.cli("convert")
+        target = next(self.backup.rglob("*.json"))
+        when = time.time() - 10 * 86400
+        os.utime(target, (when, when))
+        unknown = target.parent / "unrelated"
+        unknown.write_text("keep")
+        os.utime(unknown, (when, when))
+        args = ("prune-backups", "--backup-dir", self.backup, "--backup-retention-days", "5")
+        self.assertIn("1 verified", self.cli(*args))
+        self.assertTrue(target.exists())
+        self.cli(*args, "--apply")
+        self.assertFalse(target.exists())
+        self.assertTrue(unknown.exists())
+
+    def test_omit_copies(self):
+        self.cli("convert", "--no-backup", "--no-attachments")
+        self.assertFalse(self.backup.exists())
+        self.assertFalse(list(self.output.rglob("*.vcf")))
+        self.cli("convert", "--no-backup", "--regenerate", fails=True)
 
     def test_no_contact_values_in_index(self):
         self.cli("convert")
