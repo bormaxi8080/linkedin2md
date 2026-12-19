@@ -1,5 +1,6 @@
 # linkedin2md
 
+[Быстрый старт](https://bormaxi8080.github.io/linkedin2md/#ru) · OSINTech
 ![Диана на обложке linkedin2md — из JSON Resume в Markdown](assets/promo/banner.webp)
 
 Конвертер локальных резюме JSON Resume в Markdown для Obsidian. Хранит оригиналы PDF, фотографии и визитки VCF рядом с карточкой, создаёт общий индекс и по запросу формирует новый PDF.
