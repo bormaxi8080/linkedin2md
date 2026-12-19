@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.11.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.11.0) - 2026-12-19
+
+- Add bilingual offline-first quick start and a scoped Pages deployment. No CLI migration required.
+
 ## [0.10.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.1) - 2026-12-17
 
 - Check license notices, media and dependency files in CI. See the [rights review procedure](.github/RIGHTS_REVIEW.md).

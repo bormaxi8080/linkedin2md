@@ -1,5 +1,6 @@
 # linkedin2md
 
+[Quick start](https://bormaxi8080.github.io/linkedin2md/) · OSINTech
 ![Diana on the linkedin2md cover — JSON Resume to Markdown](assets/promo/banner.webp)
 
 Turn local [JSON Resume](https://jsonresume.org/) files into a linked collection of Markdown profiles. Open the folder in Obsidian, browse it on disk or generate PDFs for offline reading.
