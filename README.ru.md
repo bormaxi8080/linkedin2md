@@ -52,3 +52,7 @@ bash install.sh
 ## Проверка перед публикацией
 
 Для PDF нужны Python 3.11+ и готовые пакеты wheel. Для Markdown достаточно Python 3.10+. В свежей копии включите локальные проверки командой `git config --local core.hooksPath .githooks`. Если уже используете Git-хуки, объедините их вручную. Проверяйте изменения до отправки. [Подробнее](CONTRIBUTING.md).
+
+## PDF · OSINTech
+
+Выберите оформление через `--pdf --pdf-theme osintech` или `--pdf --pdf-theme minimal`. По умолчанию сохраняется прежняя палитра.
