@@ -2,6 +2,52 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.12.6](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.6) - 2026-12-21
+
+- Update fpdf2 to 2.9.0 (LGPL-3.0-only), refresh its wheel hash and the PDF inventory.
+
+## [0.12.5](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.5) - 2026-12-21
+
+- Update fonttools to 4.69.1 (MIT), refresh wheel hashes and the PDF inventory.
+
+## [0.12.4](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.4) - 2026-12-21
+
+- Update actions/checkout to 7.0.1 for conversion checks, CodeQL and Pages.
+
+## [0.12.3](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.3) - 2026-12-21
+
+- Update actions/setup-python to 7.1.0 in conversion checks.
+
+## [0.12.2](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.2) - 2026-12-21
+
+- Recognize the exact Dependabot sign-off in commit messages while still scanning files and all other message content.
+
+## [0.12.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.1) - 2026-12-21
+
+- Add the local OSINTech support button to the guide and both READMEs. Check the button before publishing.
+
+## [0.12.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.0) - 2026-12-19
+
+- Offer minimal and OSINTech PDF themes. Existing commands keep the original PDF style without migration.
+
+## [0.11.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.11.0) - 2026-12-19
+
+- Add bilingual offline-first quick start and a scoped Pages deployment. No CLI migration required.
+
+## [0.10.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.1) - 2026-12-17
+
+- Check license notices, media and dependency files in CI. See the [rights review procedure](.github/RIGHTS_REVIEW.md).
+
+## [0.10.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.10.0) - 2026-12-17
+
+- Add a promotional banner featuring Diana with separate permission for its use. Limit the publication exception to the reviewed file paths and SHA-256 digests.
+- Refresh both README guides with a first-name-only portrait credit and a walkthrough from fictional JSON to Markdown and PDF. Use the banner for the GitHub social preview.
+
+## [0.9.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.1) - 2026-12-17
+
+- Document the transition to checked pull requests and immutable release tags after this release. Tag the merged commit instead of pushing main directly.
+- Add a private reporting link and a checklist for repository security settings.
+
 ## [0.9.0](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.9.0) - 2026-12-17
 
 - Require Python 3.11+ for optional PDF installation and upgrade Pillow to 13.0.0. Markdown remains compatible with 3.10. Recreate the PDF environment on a supported interpreter.
