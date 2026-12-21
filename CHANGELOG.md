@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.12.7](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.7) - 2026-12-21
+
+- Generate a reviewable PDF wheel and inventory patch for Dependabot PRs with drift. Keep license review and publication checks mandatory.
+
 ## [0.12.6](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.6) - 2026-12-21
 
 - Update fpdf2 to 2.9.0 (LGPL-3.0-only), refresh its wheel hash and the PDF inventory.

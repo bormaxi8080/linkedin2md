@@ -17,3 +17,9 @@ PDF installation requires Python 3.11+ and compatible wheels. Markdown still sup
 Run `python3 tools/check_publication.py` on the index. To locate a reported entry, number the paths in `LC_ALL=C git ls-files | LC_ALL=C sort | cat -n` for ordinary ASCII paths. The scanner rejects common contact patterns, private directories, non-text files and changes to the approved fictional fixture digest. Review any fixture update independently before updating that digest.
 
 Weekly and pull request checks run CodeQL and `python3 tools/audit_pdf.py`. The audit compares wheel hashes, PyPI advisories and the CycloneDX inventory in docs/pdf.cdx.json. For a reviewed pin update run `python3 tools/audit_pdf.py --refresh`, inspect every difference and retest PDF installation in a clean environment.
+
+### Dependabot PDF updates
+
+When a pip PR fails the inventory check, CI regenerates the wheel hashes and CycloneDX inventory in a read-only job and uploads a `pdf-refresh` patch if the refresh succeeds. The check stays red until the committed files match. On the same PR head, inspect the downloaded patch, run `git apply --check pdf-refresh.patch`, then `git apply pdf-refresh.patch`. Alternatively, regenerate it locally with the command above.
+
+Check the package metadata and licenses before updating the reviewed digest in [.github/rights.json](.github/rights.json). Follow the [rights review](.github/RIGHTS_REVIEW.md), run both checks again, and commit the reviewed files with the version and changelog. CI never approves licenses or pushes to the PR branch.
