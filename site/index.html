@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>linkedin2md · OSINTech</title>
+<meta name="description" content="Create a local Markdown vault from JSON Resume with Python.">
+<meta property="og:image" content="https://raw.githubusercontent.com/bormaxi8080/linkedin2md/main/assets/promo/banner.webp">
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:68rem;padding:4vw;font:1.08rem/1.6 system-ui}
+nav,header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+nav{border-bottom:1px solid #455;padding-bottom:1rem}a,button{padding:.65rem 0}
+h1{font:700 clamp(2rem,10vw,7rem)/1 monospace;letter-spacing:-.07em;margin:1em 0 .4em}
+summary,button,small{color:var(--os-lime)}pre{background:var(--os-surface);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:var(--os-radius)}
+button{background:none;border:0;cursor:pointer;font:inherit}section{max-width:68ch}h2{margin:0}
+a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
+a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
+a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+header nav{flex:1}
+</style>
+<header><nav><strong>OSINTech / CLI</strong><a href="https://github.com/bormaxi8080/linkedin2md">GitHub ↗</a><button id="lang">Русский</button><a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a></nav></header>
+<main><h1>linkedin2md</h1>
+<section lang="en">
+<p>Turn JSON Resume files into linked Markdown profiles. Browse locally, open in Obsidian or export to PDF.</p>
+<header><h2>Try fictional data</h2><button class="copy">Copy commands</button></header>
+<p>Use Bash and Python 3.10+ on macOS or Linux. Start in a fresh clone.</p>
+</section>
+<section lang="ru" hidden>
+<p>Преобразуйте JSON Resume в связанные профили Markdown. Откройте их локально, в Obsidian или экспортируйте в PDF.</p>
+<header><h2>Тестовые данные</h2><button class="copy">Скопировать команды</button></header>
+<p>Понадобятся Bash и Python 3.10+ на macOS или Linux. Начните в каталоге свежей копии репозитория.</p>
+</section>
+<pre><code>bash install.sh
+./linkedin2md convert --input examples/input --dry-run
+./linkedin2md convert --input examples/input</code></pre>
+<section lang="en"><p>Use <code>--pdf --pdf-theme osintech</code> for green headings with the PDF add-on. Open workspace/output/profiles.md to explore three examples. Keep personal files outside the repository. This page accepts no uploads.</p><a href="https://github.com/bormaxi8080/linkedin2md#readme">Import, output modes and optional PDFs ↗</a></section>
+<section lang="ru" hidden><p>Для зелёных заголовков подключите модуль PDF и добавьте <code>--pdf --pdf-theme osintech</code>. В workspace/output/profiles.md откройте три примера. Храните личные файлы вне репозитория. Страница не принимает загрузки.</p><a href="https://github.com/bormaxi8080/linkedin2md/blob/main/README.ru.md">Импорт, форматы и создание PDF ↗</a></section>
+</main>
+<script>
+function language(){
+ const ru=location.hash==='#ru'
+ document.documentElement.lang=ru?'ru':'en'
+ document.querySelectorAll('section').forEach(el=>el.hidden=el.lang!==document.documentElement.lang)
+ document.querySelector('#lang').textContent=ru?'English':'Русский'
+}
+document.querySelector('#lang').onclick=()=>location.hash=location.hash==='#ru'?'en':'ru'
+onhashchange=language
+language()
+for(const b of document.querySelectorAll('.copy')) b.onclick=async()=>{
+ const code=document.querySelector('code')
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent=b.closest('section').lang==='en'?'Copied':'Скопировано'}
+ catch{getSelection().selectAllChildren(code)}
+}
+</script>
+</html>

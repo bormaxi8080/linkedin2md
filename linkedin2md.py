@@ -222,7 +222,7 @@ def publish(source_key, files, root, backup, mode, options):
         (draft / (key + ".md")).write_text(text, encoding="utf-8")
         if options.pdf:
             from pdf_export import render
-            render(text, draft / (key + ".pdf"), options.font)
+            render(text, draft / (key + ".pdf"), options.font, options.pdf_theme)
         dest.mkdir(exist_ok=True)
         for file in draft.iterdir():
             file.replace(dest / file.name)
@@ -368,6 +368,8 @@ def main():
     expiry.add_argument("--apply", action="store_true", help="Delete eligible backup copies")
     convert_cmd.add_argument("--regenerate", action="store_true", help="Back up and rebuild summary cards")
     convert_cmd.add_argument("--pdf", action="store_true", help="Generate PDFs with fpdf2")
+    convert_cmd.add_argument("--pdf-theme", choices=("default", "minimal", "osintech"),
+                             help="Select an optional PDF palette (requires --pdf)")
     convert_cmd.add_argument("--font", type=Path, help="Local Unicode TTF for PDF generation")
     modes = convert_cmd.add_mutually_exclusive_group()
     modes.add_argument("--no-contacts", action="store_true", help="Omit structured contact fields and attachments")
@@ -378,6 +380,8 @@ def main():
     for cmd in (convert_cmd, index_cmd):
         cmd.add_argument("--dry-run", action="store_true", help="Check inputs without writing files")
     args = parser.parse_args()
+    if getattr(args, "pdf_theme", None) and not args.pdf:
+        parser.error("--pdf-theme requires --pdf")
     try:
         if args.command == "doctor":
             doctor(args)

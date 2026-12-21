@@ -16,7 +16,15 @@ def find_font(font=None):
     raise ValueError("Provide a readable Unicode TTF with --font")
 
 
-def render(text, target, font=None):
+PALETTES = {
+    "default": ((20, 72, 94), (27, 37, 44)),
+    "minimal": ((0, 0, 0), (32, 32, 32)),
+    "osintech": ((35, 101, 67), (20, 44, 42)),
+}
+
+
+def render(text, target, font=None, theme=None):
+    title_color, body_color = PALETTES[theme or "default"]
     try:
         from fpdf import FPDF
     except ImportError as exc:
@@ -29,7 +37,7 @@ def render(text, target, font=None):
     for line in text.splitlines():
         heading = line.startswith("#")
         pdf.set_font("Resume", size=15 if heading else 10)
-        pdf.set_text_color(*((20, 72, 94) if heading else (27, 37, 44)))
+        pdf.set_text_color(*(title_color if heading else body_color))
         content = line.lstrip("# ").replace("**", "")
         pdf.multi_cell(0, 8 if heading else 5, content, new_x="LMARGIN", new_y="NEXT")
     pdf.output(str(target))
