@@ -32,8 +32,8 @@
     {
       "type": "library",
       "name": "fonttools",
-      "version": "4.63.0",
-      "purl": "pkg:pypi/fonttools@4.63.0",
+      "version": "4.69.1",
+      "purl": "pkg:pypi/fonttools@4.69.1",
       "licenses": [
         {
           "license": {
