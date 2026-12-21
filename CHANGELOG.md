@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.12.6](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.6) - 2026-12-21
+
+- Update fpdf2 to 2.9.0 (LGPL-3.0-only), refresh its wheel hash and the PDF inventory.
+
 ## [0.12.5](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.5) - 2026-12-21
 
 - Update fonttools to 4.69.1 (MIT), refresh wheel hashes and the PDF inventory.
