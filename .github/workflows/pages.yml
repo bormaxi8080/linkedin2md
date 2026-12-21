@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - run: mkdir _site && cp site/index.html site/brand.css site/buy-me-a-coffee.svg _site/
