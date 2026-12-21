@@ -13,8 +13,12 @@ nav{border-bottom:1px solid #455;padding-bottom:1rem}a,button{padding:.65rem 0}
 h1{font:700 clamp(2rem,10vw,7rem)/1 monospace;letter-spacing:-.07em;margin:1em 0 .4em}
 summary,button,small{color:var(--os-lime)}pre{background:var(--os-surface);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:var(--os-radius)}
 button{background:none;border:0;cursor:pointer;font:inherit}section{max-width:68ch}h2{margin:0}
+a.os-coffee { display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; border-radius:8px }
+a.os-coffee img { display:block; width:170px; max-width:100%; height:auto; border-radius:8px }
+a.os-coffee:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+header nav{flex:1}
 </style>
-<nav><strong>OSINTech / CLI</strong><a href="https://github.com/bormaxi8080/linkedin2md">GitHub ↗</a><button id="lang">Русский</button></nav>
+<header><nav><strong>OSINTech / CLI</strong><a href="https://github.com/bormaxi8080/linkedin2md">GitHub ↗</a><button id="lang">Русский</button><a class="os-coffee" href="https://buymeacoffee.com/osintech" target="_blank" rel="noopener noreferrer"><img src="buy-me-a-coffee.svg" width="200" height="48" alt="Buy Me a Coffee"></a></nav></header>
 <main><h1>linkedin2md</h1>
 <section lang="en">
 <p>Turn JSON Resume files into linked Markdown profiles. Browse locally, open in Obsidian or export to PDF.</p>

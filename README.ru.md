@@ -1,5 +1,7 @@
 # linkedin2md
 
+[![Buy Me a Coffee](site/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [Быстрый старт](https://bormaxi8080.github.io/linkedin2md/#ru) · OSINTech
 ![Диана на обложке linkedin2md — из JSON Resume в Markdown](assets/promo/banner.webp)
 
