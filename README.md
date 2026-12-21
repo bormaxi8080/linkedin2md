@@ -1,5 +1,7 @@
 # linkedin2md
 
+[![Buy Me a Coffee](site/buy-me-a-coffee.svg)](https://buymeacoffee.com/osintech)
+
 [Quick start](https://bormaxi8080.github.io/linkedin2md/) · OSINTech
 ![Diana on the linkedin2md cover — JSON Resume to Markdown](assets/promo/banner.webp)
 
@@ -90,8 +92,6 @@ Run `python3 -B -m unittest discover -s tests -v`. The [test guide](CONTRIBUTING
 Process only lawfully obtained documents. Respect the rights of the people represented, contractual obligations and platform terms. Permission from a profile owner does not waive a platform’s rules. This independent project has no affiliation with LinkedIn.
 
 The [MIT License](LICENSE) covers original software and fictional fixtures. Diana appears on the cover with permission. The [banner has separate terms](assets/promo/RIGHTS.md). See [profile and media rights](RIGHTS.md).
-
-[Support the project](https://www.buymeacoffee.com/osintech)
 
 ## Publication checks
 
