@@ -44,8 +44,14 @@ def unsafe(path, data):
     return bool(b"\0" in data or RISK.search(data))
 
 
+def unsafe_message(message):
+    # Only the complete Dependabot trailer is public. Keep scanning all other lines.
+    trailer = b"Signed-off-by: dependabot[bot] <support@" + b"github.com>"
+    return bool(RISK.search(b"\n".join(line for line in message.split(b"\n") if line != trailer)))
+
+
 def check(ref, staged=False):
-    if not staged and RISK.search(git("show", "-s", "--format=%B", ref + "^{commit}")):
+    if not staged and unsafe_message(git("show", "-s", "--format=%B", ref + "^{commit}")):
         sys.exit("Review private data in the commit message")
     files = {}
     for entry in git("ls-tree", "-rz", ref).split(b"\0"):

@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from tools.check_publication import ARTWORK, unsafe
+from tools.check_publication import ARTWORK, unsafe, unsafe_message
 
 
 class PublicationTests(unittest.TestCase):
@@ -16,6 +16,15 @@ class PublicationTests(unittest.TestCase):
             self.assertTrue(unsafe(path, data + b"x"))
             self.assertTrue(unsafe("assets/promo/copy.webp", data))
             self.assertTrue(unsafe(path, b"replacement"))
+
+    def test_dependabot_signoff_only(self):
+        trailer = b"Signed-off-by: dependabot[bot] <support@" + b"github.com>"
+        self.assertFalse(unsafe_message(b"Bump dependency\n\n" + trailer + b"\n"))
+        self.assertTrue(unsafe("note.md", trailer))
+        for message in (trailer.replace(b"dependabot[bot]", b"someone"),
+                        trailer.replace(b"support", b"other"), b"quoted " + trailer,
+                        trailer + b" extra", b"user@" + b"domain.invalid\n" + trailer):
+            self.assertTrue(unsafe_message(message))
 
     def test_private_content(self):
         for data in (b"contact@" + b"domain.invalid", b"+1 " + b"202 " + b"555 0199",

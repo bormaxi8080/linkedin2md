@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.12.2](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.2) - 2026-12-21
+
+- Recognize the exact Dependabot sign-off in commit messages while still scanning files and all other message content.
+
 ## [0.12.1](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.1) - 2026-12-21
 
 - Add the local OSINTech support button to the guide and both READMEs. Check the button before publishing.
