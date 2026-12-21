@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). During 0.x, minor versions can introduce migration steps. See [VERSIONING.md](VERSIONING.md).
 
+## [0.12.3](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.3) - 2026-12-21
+
+- Update actions/setup-python to 7.1.0 in conversion checks.
+
 ## [0.12.2](https://github.com/bormaxi8080/linkedin2md/releases/tag/v0.12.2) - 2026-12-21
 
 - Recognize the exact Dependabot sign-off in commit messages while still scanning files and all other message content.
