@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - run: mkdir _site && cp site/index.html site/brand.css site/buy-me-a-coffee.svg _site/
       - run: python3 -I .github/check_coffee.py --site _site/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
