@@ -1,5 +1,7 @@
 """Verify or refresh approved PDF wheel hashes and the CycloneDX inventory."""
 import argparse
+from datetime import date, datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,22 +14,51 @@ BOM = ROOT / "docs/pdf.cdx.json"
 NAMES = ("fpdf2", "defusedxml", "fonttools", "Pillow")
 
 
-def release(name, version):
-    url = f"https://pypi.org/pypi/{name}/{version}/json"
+def metadata(url):
     raw = subprocess.check_output(["curl", "-fsS", "--retry", "2", "--max-time", "45", url])
-    data = json.loads(raw)
+    return json.loads(raw)
+
+
+# See SECURITY.md. Any change requires a fresh review, including new PDF pins.
+REVIEWED = {
+    "linkedin2md.py": "92296195cb4d97cbaa63c18698bd2a8674314697f6b2ce8adbb2a9fb2148c99b",
+    "pdf_export.py": "4a403ebd597fdfe980d29246f29f70c468fda1614f81ada4da291fdcee7b16b8",
+    "requirements-pdf.txt": "335313a5805fa29209c4cd37aacd70df0216c4c6be5dda71f6a36ebe95e7c498",
+    "tests/test_workflow.py": "89b79fd750c3c80310a2f53455e6b7fcc62e7917c80949aac0d85547a5fe5f3d",
+}
+EXPIRES = date(2027, 1, 23)
+
+
+def reviewed_pillow(name, version, issues, today):
+    if (name != "Pillow" or version != "13.0.0" or today >= EXPIRES
+            or len(issues) != 1 or issues[0]["id"] != "GHSA-rr9w-vmjp-9cg9"
+            or issues[0].get("fixed_in") != []):
+        return False
+    for path, digest in REVIEWED.items():
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+            return False
+    latest = metadata("https://pypi.org/pypi/Pillow/json")["info"]
+    return latest["name"].lower() == "pillow" and latest["version"] == version
+
+
+def release(name, version):
+    data = metadata(f"https://pypi.org/pypi/{name}/{version}/json")
     info = data["info"]
     if info["name"].lower() != name.lower() or info["version"] != version:
         raise ValueError("Unexpected package identity")
-    issues = [v["id"] for v in data["vulnerabilities"] if not v.get("withdrawn")]
+    issues = [v for v in data["vulnerabilities"] if not v.get("withdrawn")]
     if issues:
-        print(name, version, "advisories:", ", ".join(issues))
-        raise ValueError("Resolve advisories before publishing")
+        print(name, version, "advisories:", ", ".join(v["id"] for v in issues))
+        if not reviewed_pillow(name, version, issues, datetime.now(timezone.utc).date()):
+            raise ValueError("Resolve advisories before publishing")
+        print(f"::warning::Pillow 13.0.0 GHSA-rr9w-vmjp-9cg9 remains active. "
+              f"Text-only PDF review expires {EXPIRES} UTC. See SECURITY.md.")
     hashes = sorted({f["digests"]["sha256"] for f in data["urls"]
                      if f["packagetype"] == "bdist_wheel" and not f["yanked"]})
     if not hashes or not all(re.fullmatch("[0-9a-f]{64}", h) for h in hashes):
         raise ValueError("Missing valid wheel hashes")
-    print(name, version, len(hashes), "wheels, no active PyPI advisories")
+    print(name, version, len(hashes), "wheels",
+          "with reviewed advisory" if issues else "with no active PyPI advisories")
     component = {"type": "library", "name": name, "version": version,
                  "purl": f"pkg:pypi/{name.lower()}@{version}",
                  "licenses": [{"license": {"name": info.get("license_expression") or info["license"]}}]}
