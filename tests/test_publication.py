@@ -26,6 +26,17 @@ class PublicationTests(unittest.TestCase):
                         trailer + b" extra", b"user@" + b"domain.invalid\n" + trailer):
             self.assertTrue(unsafe_message(message))
 
+    def test_github_squash_coauthor(self):
+        mailbox = b"12345+example@" + b"users.noreply.github.com"
+        line = b"Co-authored-by: Example <" + mailbox + b">"
+        self.assertFalse(unsafe_message(b"Update action\n\n" + line + b"\n"))
+        self.assertTrue(unsafe("note.md", line))
+        private = b"user@" + b"domain.invalid"
+        for message in (mailbox, line + b" extra", b"quoted " + line,
+                        line.replace(b"Example", private), line + b"\n" + private,
+                        line.replace(b"users.noreply.github.com", b"domain.invalid")):
+            self.assertTrue(unsafe_message(message))
+
     def test_private_content(self):
         for data in (b"contact@" + b"domain.invalid", b"+1 " + b"202 " + b"555 0199",
                      b"https://linkedin.com/" + b"in/sample", b"BEGIN:" + b"VCARD",
