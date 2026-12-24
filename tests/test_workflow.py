@@ -193,6 +193,26 @@ class Workflow(unittest.TestCase):
         for file in files:
             self.assertTrue(file.read_bytes().startswith(b"%PDF-"))
 
+    @unittest.skipUnless(importlib.util.find_spec("fpdf"), "PDF support is optional")
+    def test_pdf_does_not_load_image_math(self):
+        photo = self.source / "Alex_Example.jpg"
+        photo.write_bytes(b"opaque attachment")
+        # Start a fresh interpreter so an earlier test cannot mask a module import.
+        probe = """
+import runpy, sys
+sys.path.insert(0, sys.argv.pop(1))
+sys.argv[0] = "linkedin2md"
+runpy.run_module("linkedin2md", run_name="__main__")
+for module in ("PIL.ImageMath", "PIL._imagingmath"):
+    if module in sys.modules:
+        raise AssertionError(module)
+"""
+        subprocess.run([sys.executable, "-B", "-c", probe, str(ROOT), "convert", "--pdf"],
+                       cwd=self.work, check=True, stdout=subprocess.PIPE)
+        folder = self.output / "resume/Alex_Example"
+        self.assertEqual((folder / photo.name).read_bytes(), photo.read_bytes())
+        self.assertTrue((folder / "Alex_Example.pdf").read_bytes().startswith(b"%PDF-"))
+
     def test_font_failure_preserves_input(self):
         before = snapshot(self.source)
         self.cli("convert", "--pdf", "--font", self.work / "missing.ttf", fails=True)
