@@ -45,9 +45,19 @@ def unsafe(path, data):
 
 
 def unsafe_message(message):
-    # Only the complete Dependabot trailer is public. Keep scanning all other lines.
+    # GitHub adds co-authors when squashing an updated Dependabot branch.
+    # Keep scanning the display name and reject any text after the mailbox.
     trailer = b"Signed-off-by: dependabot[bot] <support@" + b"github.com>"
-    return bool(RISK.search(b"\n".join(line for line in message.split(b"\n") if line != trailer)))
+    for line in message.split(b"\n"):
+        if line == trailer:
+            continue
+        coauthor = re.fullmatch(
+            rb"(Co-authored-by: [^<>]+) <[1-9][0-9]*\+[a-zA-Z0-9-]{1,39}@users\.noreply\.github\.com>",
+            line,
+        )
+        if RISK.search(coauthor[1] if coauthor else line):
+            return True
+    return False
 
 
 def check(ref, staged=False):
