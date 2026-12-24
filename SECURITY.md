@@ -23,3 +23,9 @@ test converts a profile with a photo in a fresh Python process and checks
 that neither ImageMath nor its native module loads. This assessment covers
 only linkedin2md. Other applications using the same environment need their
 own review. Reassess before adding image processing or changing PDF dependencies.
+
+The audit warns for this single advisory until midnight UTC at the start of 2027-01-23.
+It blocks again if PyPI lists a fix or a different latest stable release,
+the converter, renderer, integration test or dependency lock changes, or
+another active advisory appears. Wheel hashes and the inventory remain
+mandatory. Upgrade Pillow and remove the exception when a fix is available.
